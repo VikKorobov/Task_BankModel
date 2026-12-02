@@ -10,16 +10,18 @@ class SavingsAccount(Account):
         self._interest_rate: float = interest_rate
 
     def deposit(self, amount: float) -> None:
-        if amount > 0: # ensure that the deposit amount is positive
+        
+        if amount <= 0: raise Exception("Deposit amount must be positive")
 
-            self._balance += amount
+        self._balance += amount
 
     def withdraw(self, amount: float) -> None:
 
-        # ensure that the withdrawal amount is positive and does not exceed the balance
-        if amount > 0 and amount < self._balance: 
+        if amount <= 0: raise Exception("Withdrawal amount must be positive")
 
-            self._balance -= amount
+        if amount > self._balance: raise Exception("Withdrawal amount exceeds balance")
+
+        self._balance -= amount
 
     def apply_monthly_interest(self) -> None:
 
@@ -31,6 +33,6 @@ class SavingsAccount(Account):
     
     def set_interest_rate(self, rate: float) -> None:
 
-        if rate > 0 and rate < 1: # ensure that the interest rate is between 0 and 1
+        if rate <= 0 or rate >= 1: raise Exception("Interest rate must be between 0 and 1")
 
-            self._interest_rate = rate
+        self._interest_rate = rate

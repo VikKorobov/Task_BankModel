@@ -10,16 +10,17 @@ class CheckingAccount(Account):
 
     def deposit(self, amount: float) -> None:
         
-        if amount > 0: # ensure that the deposit amount is positive
+        if amount <= 0: raise Exception("Deposit amount must be positive")
 
-            self._balance += amount
+        self._balance += amount
 
     def withdraw(self, amount: float) -> None:
 
-        # ensure that the withdrawal amount is positive and does not exceed the overdraft limit
-        if amount > 0 and amount < self._balance + self._overdraft_limit: 
+        if amount <= 0: raise Exception("Withdrawal amount must be positive")
 
-            self._balance -= amount
+        if amount > self._balance + self._overdraft_limit: raise Exception("Withdrawal amount exceeds overdraft limit")
+
+        self._balance -= amount
 
     def get_overdraft_limit(self) -> float:
 
@@ -27,6 +28,6 @@ class CheckingAccount(Account):
     
     def set_overdraft_limit(self, limit: float) -> None:
         
-        if limit > 0: # ensure that the overdraft limit is positive
+        if limit <= 0: raise Exception("Overdraft limit must be positive")
 
-            self._overdraft_limit = limit
+        self._overdraft_limit = limit

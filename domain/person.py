@@ -10,15 +10,11 @@ class Person:
 
     def add_account(self, account: Account) -> None:
 
-        if account not in self._accounts: # ensure that the account is not already added
-
-            self._accounts.append(account)
+        if account not in self._accounts: self._accounts.append(account)
 
     def remove_account(self, account: Account) -> None:
 
-        if account in self._accounts: # ensure that the account is in the list
-
-            self._accounts.remove(account)
+        if account in self._accounts: self._accounts.remove(account)
 
     def get_name(self) -> str:
 
@@ -36,6 +32,6 @@ class Person:
 
         address = address.strip()
 
-        if len(address) > 1: # ensure that the address is valid
+        if len(address) < 1: raise Exception("Address must be at least 1 character long")
 
-            self._address = address.lower()
+        self._address = address.lower()

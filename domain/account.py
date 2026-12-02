@@ -16,9 +16,19 @@ class Account(ABC):
     def withdraw(self, amount: float) -> None: pass
 
     def transfer(self, amount: float, target_account: Account) -> None:
- 
-        self.withdraw(amount)
-        target_account.deposit(amount)
+
+        if amount <= 0: raise Exception("Transfer amount must be positive")
+
+        current_balance = self._balance
+
+        try:
+
+            self.withdraw(amount)
+            target_account.deposit(amount)
+        except Exception:
+
+            self._balance = current_balance
+
 
     def get_account_number(self) -> str:
 
