@@ -1,4 +1,4 @@
-from domain.account import Account
+from domain.account import IAccount
 
 class Person:
 
@@ -6,13 +6,13 @@ class Person:
         
         self._name: str = name.strip().lower()
         self._address: str = address.strip().lower()
-        self._accounts: list[Account] = []
+        self._accounts: list[IAccount] = []
 
-    def add_account(self, account: Account) -> None:
+    def add_account(self, account: IAccount) -> None:
 
         if account not in self._accounts: self._accounts.append(account)
 
-    def remove_account(self, account: Account) -> None:
+    def remove_account(self, account: IAccount) -> None:
 
         if account in self._accounts: self._accounts.remove(account)
 
@@ -24,7 +24,7 @@ class Person:
 
         return self._address.capitalize()
     
-    def get_accounts(self) -> list[Account]:
+    def get_accounts(self) -> list[IAccount]:
 
         return self._accounts
     

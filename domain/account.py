@@ -1,13 +1,14 @@
 from abc import ABC, abstractmethod
 from domain.bank import Bank
 
-class Account(ABC):
+class IAccount(ABC):
 
-    def __init__(self, account_number: str, holder: Bank):
+    #NOTE: compositions use interfaces with no concrete implementations
+    # def __init__(self, account_number: str, holder: Bank):
 
-        self._account_number: str = account_number.strip().lower()
-        self._holder: Bank = holder
-        self._balance: float = 0
+    #     self._account_number: str = account_number.strip().lower()
+    #     self._holder: Bank = holder
+    #     self._balance: float = 0
 
     @abstractmethod
     def deposit(self, amount: float) -> None: pass
@@ -15,29 +16,14 @@ class Account(ABC):
     @abstractmethod
     def withdraw(self, amount: float) -> None: pass
 
-    def transfer(self, amount: float, target_account: Account) -> None:
+    @abstractmethod
+    def transfer(self, amount: float, target_account: IAccount) -> None: pass
 
-        if amount <= 0: raise Exception("Transfer amount must be positive")
-
-        current_balance = self._balance
-
-        try:
-
-            self.withdraw(amount)
-            target_account.deposit(amount)
-        except Exception:
-
-            self._balance = current_balance
-
-
-    def get_account_number(self) -> str:
-
-        return self._account_number
+    @abstractmethod
+    def get_account_number(self) -> str: pass
     
-    def get_holder(self) -> Bank:
-
-        return self._holder
+    @abstractmethod
+    def get_holder(self) -> Bank: pass
     
-    def get_balance(self) -> float:
-
-        return self._balance
+    @abstractmethod
+    def get_balance(self) -> float: pass

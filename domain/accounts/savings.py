@@ -1,12 +1,14 @@
-from domain.account import Account
+from domain.account import IAccount
 from domain.bank import Bank
 
 
-class SavingsAccount(Account):
+class SavingsAccount(IAccount):
 
     def __init__(self, account_number: str, bank: Bank, interest_rate: float):
 
-        super().__init__(account_number, bank)
+        self._account_number: str = account_number.strip().lower()
+        self._holder: Bank = bank
+        self._balance: float = 0
         self._interest_rate: float = interest_rate
 
     def deposit(self, amount: float) -> None:
@@ -27,9 +29,13 @@ class SavingsAccount(Account):
 
         self._balance += self._balance * self._interest_rate
 
-    def get_interest_rate(self) -> float:
+    def get_account_number(self) -> str: return self._account_number.capitalize()
+    
+    def get_holder(self) -> Bank: return self._holder
+    
+    def get_balance(self) -> float: return self._balance
 
-        return self._interest_rate
+    def get_interest_rate(self) -> float: return self._interest_rate
     
     def set_interest_rate(self, rate: float) -> None:
 
